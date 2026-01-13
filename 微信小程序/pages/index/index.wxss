@@ -1,0 +1,368 @@
+/* 基础样式 */
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f5f7fa;
+  padding: 15rpx;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* 通用标题样式 */
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #1e293b;
+  margin: 20rpx 0;
+  display: block;
+  padding-left: 10rpx;
+  border-left: 6rpx solid #3b82f6;
+}
+
+/* 1. 顶部导航栏 */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #3b82f6;
+  padding: 20rpx 25rpx;
+  border-radius: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.navbar-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: white;
+}
+
+.navbar-actions {
+  display: flex;
+  gap: 15rpx;
+}
+
+.connect-btn {
+  padding: 12rpx 25rpx;
+  font-size: 26rpx;
+  border-radius: 8rpx;
+  border: none;
+  color: white;
+  background-color: #10b981;
+  font-weight: 500;
+}
+
+.connect-btn.connected {
+  background-color: #ef4444;
+}
+
+.connect-btn:disabled {
+  background-color: #94a3b8;
+  opacity: 0.8;
+}
+
+/* 2. 系统状态区 */
+.status-section {
+  padding: 20rpx;
+  background-color: white;
+  border-radius: 12rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.05);
+}
+
+.status-label {
+  font-size: 26rpx;
+  color: #64748b;
+}
+
+.status-value {
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+/* 3. 环境数据展示区 */
+.data-display-section {
+  margin-bottom: 25rpx;
+}
+
+.data-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 15rpx;
+}
+
+.data-card {
+  background-color: white;
+  border-radius: 12rpx;
+  padding: 25rpx 15rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.05);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.data-icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin-bottom: 15rpx;
+}
+
+.icon-img {
+  width: 100%;
+  height: 100%;
+}
+
+.data-name {
+  font-size: 26rpx;
+  color: #64748b;
+  margin-bottom: 10rpx;
+}
+
+.data-value {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #1e293b;
+}
+
+.data-value.alert {
+  color: #ef4444;
+}
+
+.alert-indicator {
+  position: absolute;
+  top: 10rpx;
+  right: 10rpx;
+  width: 30rpx;
+  height: 30rpx;
+  background-color: #ef4444;
+  color: white;
+  border-radius: 50%;
+  font-size: 20rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* 4. 设备控制区 */
+.device-control-section {
+  margin-bottom: 25rpx;
+}
+
+/* 模式切换按钮样式 */
+.mode-switch-section {
+  margin-bottom: 20rpx;
+  display: flex;
+  justify-content: center;
+}
+
+.mode-switch-btn {
+  padding: 20rpx 40rpx;
+  border-radius: 50rpx;
+  text-align: center;
+  font-weight: bold;
+  transition: all 0.3s;
+  width: 80%;
+  cursor: pointer;
+}
+
+.auto-mode {
+  background-color: #22c55e;
+  color: white;
+}
+
+.manual-mode {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.mode-text {
+  font-size: 32rpx;
+  display: block;
+}
+
+.mode-status {
+  font-size: 24rpx;
+  opacity: 0.9;
+  display: block;
+}
+
+.control-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+}
+
+.control-btn {
+  background-color: white;
+  border-radius: 12rpx;
+  padding: 25rpx;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.05);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.control-btn:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 6rpx rgba(0,0,0,0.03);
+}
+
+.control-icon {
+  width: 70rpx;
+  height: 70rpx;
+}
+
+.control-icon.active {
+  filter: drop-shadow(0 0 8rpx #3b82f6);
+}
+
+.control-text {
+  font-size: 28rpx;
+  color: #1e293b;
+  font-weight: 500;
+}
+
+/* 5. 阈值调节区 */
+.threshold-section {
+  margin-bottom: 25rpx;
+  background-color: white;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.05);
+}
+
+.threshold-item {
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 2rpx solid #f1f5f9;
+}
+
+.threshold-item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.threshold-label {
+  font-size: 28rpx;
+  color: #1e293b;
+  margin-bottom: 15rpx;
+  display: block;
+  font-weight: 500;
+}
+
+.threshold-inputs {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 15rpx;
+}
+
+.input-group {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.input-group text {
+  font-size: 26rpx;
+  color: #64748b;
+}
+
+.threshold-input {
+  flex: 1;
+  height: 60rpx;
+  border: 2rpx solid #e2e8f0;
+  border-radius: 8rpx;
+  padding: 0 15rpx;
+  font-size: 26rpx;
+}
+
+.max-value-setting {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-top: 10rpx;
+}
+
+.max-label {
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+.max-input {
+  width: 150rpx;
+  height: 50rpx;
+  border: 2rpx solid #e2e8f0;
+  border-radius: 8rpx;
+  padding: 0 15rpx;
+  font-size: 24rpx;
+}
+
+/* 6. 警报区 */
+.alerts-section {
+  background-color: #fff1f2;
+  border: 2rpx solid #fee2e2;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  margin-bottom: 25rpx;
+}
+
+.alert-list {
+  max-height: 150rpx;
+  overflow-y: auto;
+}
+
+.alert-item {
+  font-size: 24rpx;
+  color: #b91c1c;
+  margin-bottom: 10rpx;
+  padding-left: 5rpx;
+}
+
+/* 7. 日志区 */
+.logs-section {
+  margin-top: auto;
+  background-color: white;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  box-shadow: 0 -2rpx 8rpx rgba(0,0,0,0.05);
+}
+
+.logs-container {
+  max-height: 200rpx;
+  overflow-y: auto;
+}
+
+.log-item {
+  display: flex;
+  margin-bottom: 10rpx;
+  font-size: 22rpx;
+}
+
+.log-time {
+  color: #94a3b8;
+  margin-right: 10rpx;
+  white-space: nowrap;
+}
+
+.log-text {
+  color: #334155;
+  flex: 1;
+  word-break: break-all;
+}
+
+.log-text.warning {
+  color: #dc2626;
+}

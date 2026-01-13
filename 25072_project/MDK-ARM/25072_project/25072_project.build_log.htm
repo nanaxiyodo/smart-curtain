@@ -1,0 +1,178 @@
+<html>
+<body>
+<pre>
+<h1>�Vision Build Log</h1>
+<h2>Tool Versions:</h2>
+IDE-Version: ��Vision V5.36.0.0
+Copyright (C) 2021 ARM Ltd and ARM Germany GmbH. All rights reserved.
+License Information: 1 8617816712267, 1, LIC=VGXG8-3DPWI-2ZBW4-FVS1N-QD6AZ-VPKW9
+ 
+Tool Versions:
+Toolchain:       MDK-ARM Plus  Version: 5.36.0.0
+Toolchain Path:  C:\Keil_v5\ARM\ARMCLANG\Bin
+C Compiler:      ArmClang.exe V6.16
+Assembler:       Armasm.exe V6.16
+Linker/Locator:  ArmLink.exe V6.16
+Library Manager: ArmAr.exe V6.16
+Hex Converter:   FromElf.exe V6.16
+CPU DLL:         
+Dialog DLL:      
+Target DLL:      STLink\ST-LINKIII-KEIL_SWO.dll V3.0.9.0
+Dialog DLL:      TCM.DLL V1.53.0.0
+ 
+<h2>Project:</h2>
+Z:\github\���ܴ���\25072_project\MDK-ARM\25072_project.uvprojx
+Project File Date:  12/19/2025
+
+<h2>Output:</h2>
+*** Using Compiler 'V6.16', folder: 'C:\Keil_v5\ARM\ARMCLANG\Bin'
+Rebuild target '25072_project'
+compiling gpio.c...
+compiling fan_control.c...
+compiling sht20.c...
+compiling led_control.c...
+compiling WiFi.c...
+assembling startup_stm32u575xx.s...
+compiling AP3216C.c...
+compiling main.c...
+compiling MAX30102.c...
+compiling motor_freertos.c...
+../Core/Src/app_freertos.c(249): warning: illegal character encoding in string literal [-Winvalid-source-encoding]
+                        printf("<CA>յ<BD>ģʽ<C3><FC><C1><EE>: %s\n", rx_buf);
+                                ^~~~ ~~~~  ~~~~~~~~~~~~~~~~
+../Core/Src/app_freertos.c(254): warning: illegal character encoding in string literal [-Winvalid-source-encoding]
+                            printf("<C7>л<BB><B5><BD><D7>Զ<AF>ģʽ\n");
+                                    ^~~~ ~~~~~~~~~~~~~~~~ ~~~~
+../Core/Src/app_freertos.c(259): warning: illegal character encoding in string literal [-Winvalid-source-encoding]
+                            printf("<C7>л<BB><B5><BD><CA>ֶ<AF>ģʽ\n");
+                                    ^~~~ ~~~~~~~~~~~~~~~~~~~~
+../Core/Src/app_freertos.c(265): warning: illegal character encoding in string literal [-Winvalid-source-encoding]
+                        printf("<CA>ֶ<AF>ģʽ-<CA>յ<BD><B5><E7><BB><FA><C3><FC><C1><EE>: %s\n", rx_buf);
+                                ^~~~~~~~   ~~~~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../Core/Src/app_freertos.c(272): warning: illegal character encoding in string literal [-Winvalid-source-encoding]
+                                printf("<CA>ֶ<AF><BF><D8><D6><C6>-<B5><E7><BB><FA><D5><FD>ת %ld <B2><BD>\n", steps);
+                                        ^~~~~~~~~~~~~~~~~~~~~~~~ ~~~~~~~~~~~~~~~~~~~~~~~~      ~~~~~~~~
+../Core/Src/app_freertos.c(272): warning: format specifies type 'long' but the argument has type 'int32_t' (aka 'int') [-Wformat]
+                                printf("<CA>ֶ<AF><BF><D8><D6><C6>-<B5><E7><BB><FA><D5><FD>ת %ld <B2><BD>\n", steps);
+                                                                                           ~~~              ^~~~~
+                                                                                           %d
+../Core/Src/app_freertos.c(283): warning: illegal character encoding in string literal [-Winvalid-source-encoding]
+                                printf("<CA>ֶ<AF><BF><D8><D6><C6>-<B5><E7><BB><FA><B7><B4>ת %ld <B2><BD>\n", -steps);
+                                        ^~~~~~~~~~~~~~~~~~~~~~~~ ~~~~~~~~~~~~~~~~~~~~~~~~      ~~~~~~~~
+../Core/Src/app_freertos.c(283): warning: format specifies type 'long' but the argument has type 'int32_t' (aka 'int') [-Wformat]
+                                printf("<CA>ֶ<AF><BF><D8><D6><C6>-<B5><E7><BB><FA><B7><B4>ת %ld <B2><BD>\n", -steps);
+                                                                                           ~~~              ^~~~~~
+                                                                                           %d
+../Core/Src/app_freertos.c(289): warning: illegal character encoding in string literal [-Winvalid-source-encoding]
+                            printf("<CA>ֶ<AF><BF><D8><D6><C6>-<B5><E7><BB><FA>ֹͣ\n");
+                                    ^~~~~~~~~~~~~~~~~~~~~~~~ ~~~~~~~~~~~~~~~~
+../Core/Src/app_freertos.c(298): warning: illegal character encoding in string literal [-Winvalid-source-encoding]
+                            printf("<CA>յ<BD><B7><E7><C9>ȿ<AA><C6><F4><C3><FC><C1><EE>\n");
+                                    ^~~~ ~~~~~~~~~~~~~~~~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../Core/Src/app_freertos.c(302): warning: illegal character encoding in string literal [-Winvalid-source-encoding]
+                            printf("<CA>յ<BD><B7><E7><C9>ȹر<D5><C3><FC><C1><EE>\n");
+                                    ^~~~ ~~~~~~~~~~~~~~~~  ~~~~~~~~~~~~~~~~~~~~
+../Core/Src/app_freertos.c(311): warning: illegal character encoding in string literal [-Winvalid-source-encoding]
+                                printf("<C9><E8><D6>÷<E7><C9><C8><CB>ٶ<C8>: %d%%\n", speed);
+                                        ^~~~~~~~~~~~ ~~~~~~~~~~~~~~~~ ~~~~
+../Core/Src/app_freertos.c(315): warning: illegal character encoding in string literal [-Winvalid-source-encoding]
+                            printf("<CA>յ<BD><B7><E7><C9><C8><C7>л<BB><C3><FC><C1><EE>\n");
+                                    ^~~~ ~~~~~~~~~~~~~~~~~~~~~~~~ ~~~~~~~~~~~~~~~~~~~~
+../Core/Src/app_freertos.c(323): warning: illegal character encoding in string literal [-Winvalid-source-encoding]
+                            printf("<CA>յ<BD>LED<BF><AA><C6><F4><C3><FC><C1><EE>\n");
+                                    ^~~~ ~~~~   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../Core/Src/app_freertos.c(327): warning: illegal character encoding in string literal [-Winvalid-source-encoding]
+                            printf("<CA>յ<BD>LED<B9>ر<D5><C3><FC><C1><EE>\n");
+                                    ^~~~ ~~~~   ~~~~ ~~~~~~~~~~~~~~~~~~~~
+../Core/Src/app_freertos.c(331): warning: illegal character encoding in string literal [-Winvalid-source-encoding]
+                            printf("<CA>յ<BD>LED<B7><AD>ת<C3><FC><C1><EE>\n");
+                                    ^~~~ ~~~~   ~~~~~~~~ ~~~~~~~~~~~~~~~~
+../Core/Src/app_freertos.c(337): warning: illegal character encoding in string literal [-Winvalid-source-encoding]
+                        printf("<D7>Զ<AF>ģʽ<CF>¾ܾ<F8><CA>ֶ<AF><B5><E7><BB><FA><BF><D8><D6>ƣ<AC><C7><EB><CF><C8><C7>л<BB><B5><BD><CA>ֶ<AF>ģʽ\n");
+                                ^~~~ ~~~~  ~~~~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ~~~~~~~~~~~~~~~~~~~~~~~~ ~~~~~~~~~~~~~~~~~~~~
+../Core/Src/app_freertos.c(433): warning: illegal character encoding in string literal [-Winvalid-source-encoding]
+                                        printf("<D7>Զ<AF>ģʽ-<B9><E2><D5><D5><D5><FD><B3><A3><A3><AC>ֹͣ<B4><B0><C1><B1>\n");
+                                                ^~~~ ~~~~   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../Core/Src/app_freertos.c(439): warning: illegal character encoding in string literal [-Winvalid-source-encoding]
+                                        printf("<D7>Զ<AF>ģʽ-<B9><E2><D5>չ<FD><B8>ߣ<AC><B9>رմ<B0><C1><B1>\n");
+                                                ^~~~ ~~~~   ~~~~~~~~~~~~ ~~~~~~~~ ~~~~~~~~  ~~~~~~~~~~~~
+../Core/Src/app_freertos.c(447): warning: illegal character encoding in string literal [-Winvalid-source-encoding]
+                                        printf("<D7>Զ<AF>ģʽ-<B9><E2><D5>չ<FD><B5>ͣ<AC><B4><U+BFAB4><B0><C1><B1>\n");
+                                                ^~~~ ~~~~   ~~~~~~~~~~~~ ~~~~~~~~~~~~~~~~         ~~~~~~~~~~~~
+../Core/Src/app_freertos.c(455): warning: illegal character encoding in string literal [-Winvalid-source-encoding]
+                                        printf("<D7>Զ<AF>ģʽ-<B9><E2><D5><D5><D2>쳣<A3><AC>ֹͣ<B4><B0><C1><B1>\n");
+                                                ^~~~ ~~~~   ~~~~~~~~~~~~~~~~~~~~  ~~~~~~~~~~~~~~~~~~~~~~~~
+../Core/Src/app_freertos.c(476): warning: illegal character encoding in string literal [-Winvalid-source-encoding]
+                                        printf("<CA>ֶ<AF>ģʽ-<B9><E2><D5><D5>״̬<B1>仯: %d (<D7>Զ<AF><BF><D8><D6><C6><D2>ѽ<FB><D3><C3>)\n", currentLightStatus);
+                                                ^~~~~~~~   ~~~~~~~~~~~~~~~~ ~~~~        ~~~~ ~~~~~~~~~~~~~~~~~~~~~~~~ ~~~~~~~~~~~~
+22 warnings generated.
+compiling app_freertos.c...
+compiling i2c.c...
+compiling tim.c...
+compiling stm32u5xx_it.c...
+compiling stm32u5xx_hal_msp.c...
+compiling stm32u5xx_hal_timebase_tim.c...
+compiling stm32u5xx_hal.c...
+compiling usart.c...
+compiling stm32u5xx_hal_cortex.c...
+compiling stm32u5xx_hal_i2c_ex.c...
+compiling stm32u5xx_hal_flash.c...
+compiling stm32u5xx_hal_pwr.c...
+compiling stm32u5xx_hal_exti.c...
+compiling stm32u5xx_hal_gpio.c...
+compiling stm32u5xx_hal_flash_ex.c...
+compiling stm32u5xx_hal_dma.c...
+compiling stm32u5xx_hal_rcc.c...
+compiling stm32u5xx_hal_pwr_ex.c...
+compiling stm32u5xx_hal_rcc_ex.c...
+compiling stm32u5xx_hal_i2c.c...
+compiling stm32u5xx_hal_gtzc.c...
+compiling stm32u5xx_hal_icache.c...
+compiling croutine.c...
+compiling system_stm32u5xx.c...
+compiling stm32u5xx_hal_dma_ex.c...
+compiling stm32u5xx_hal_uart_ex.c...
+compiling list.c...
+compiling event_groups.c...
+compiling stm32u5xx_hal_tim_ex.c...
+compiling port.c...
+compiling stream_buffer.c...
+compiling portasm.c...
+compiling timers.c...
+compiling queue.c...
+compiling heap_4.c...
+compiling stm32u5xx_hal_uart.c...
+compiling tasks.c...
+compiling stm32u5xx_hal_tim.c...
+compiling cmsis_os2.c...
+linking...
+Program Size: Code=49924 RO-data=2132 RW-data=24 ZI-data=16280  
+FromELF: creating hex file...
+"25072_project\25072_project.axf" - 0 Error(s), 22 Warning(s).
+
+<h2>Software Packages used:</h2>
+
+Package Vendor: ARM
+                http://www.keil.com/pack/ARM.CMSIS.5.8.0.pack
+                ARM.CMSIS.5.8.0
+                CMSIS (Common Microcontroller Software Interface Standard)
+   * Component: CORE Version: 5.5.0
+
+Package Vendor: Keil
+                https://www.keil.com/pack/Keil.STM32U5xx_DFP.2.1.0.pack
+                Keil.STM32U5xx_DFP.2.1.0
+                STMicroelectronics STM32U5 Series Device Support
+
+<h2>Collection of Component include folders:</h2>
+  .\RTE\_25072_project
+  C:\Users\86178\AppData\Local\Arm\Packs\ARM\CMSIS\5.8.0\CMSIS\Core\Include
+  C:\Users\86178\AppData\Local\Arm\Packs\Keil\STM32U5xx_DFP\2.1.0\Drivers\CMSIS\Device\ST\STM32U5xx\Include
+
+<h2>Collection of Component Files used:</h2>
+
+   * Component: ARM::CMSIS:CORE:5.5.0
+      Include file:  CMSIS\Core\Include\tz_context.h
+Build Time Elapsed:  00:00:05
+</pre>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!-- 主容器 -->
+<view class="container">
+  <!-- 1. 顶部导航栏 -->
+  <view class="navbar">
+    <text class="navbar-title">智能窗台盆栽管家</text>
+    <view class="navbar-actions" style="position: relative; left: 25rpx; top: 1rpx">
+      <button 
+        class="connect-btn {{isConnected ? 'connected' : ''}}" 
+        bindtap="{{isConnected ? 'closeWebSocket' : 'connectWebSocket'}}"
+        disabled="{{isConnecting}}"
+       style="position: relative; left: 0rpx; top: 0rpx">
+        {{isConnecting ? '连接中...' : (isConnected ? '断开连接' : '连接设备')}}
+      </button>
+    </view>
+  </view>
+
+  <!-- 2. 系统状态区 -->
+  <view class="status-section">
+    <text class="status-label">系统状态：</text>
+    <text class="status-value" style="color: {{statusColor}}">{{systemStatus}}</text>
+  </view>
+
+  <!-- 3. 环境数据展示区 -->
+  <view class="data-display-section">
+    <text class="section-title">实时环境数据</text>
+    
+    <view class="data-cards">
+      <!-- 温度卡片 -->
+      <view class="data-card">
+        <view class="data-icon">
+          <image src="/pages/images/温度计.png" mode="widthFix" class="icon-img"></image>
+        </view>
+        <view class="data-info">
+          <text class="data-name">温度</text>
+          <text class="data-value {{temperatureAlert ? 'alert' : ''}}">{{temperature}}</text>
+        </view>
+        <view wx:if="{{temperatureAlert}}" class="alert-indicator">!</view>
+      </view>
+
+      <!-- 湿度卡片 -->
+      <view class="data-card">
+        <view class="data-icon">
+          <image src="/pages/images/土壤湿度.png" mode="widthFix" class="icon-img"></image>
+        </view>
+        <view class="data-info">
+          <text class="data-name">湿度</text>
+          <text class="data-value {{humidityAlert ? 'alert' : ''}}">{{humidity}}</text>
+        </view>
+        <view wx:if="{{humidityAlert}}" class="alert-indicator">!</view>
+      </view>
+
+      <!-- 光照卡片 -->
+      <view class="data-card">
+        <view class="data-icon">
+          <image src="/pages/images/光照.png" mode="widthFix" class="icon-img"></image>
+        </view>
+        <view class="data-info">
+          <text class="data-name">光照</text>
+          <text class="data-value {{lightAlert ? 'alert' : ''}}">{{light}}</text>
+        </view>
+        <view wx:if="{{lightAlert}}" class="alert-indicator">!</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 4. 设备控制区 -->
+  <view class="device-control-section">
+    <text class="section-title">设备控制</text>
+    
+    <!-- 模式切换按钮 -->
+    <view class="mode-switch-section">
+      <view class="mode-switch-btn {{autoMode ? 'auto-mode' : 'manual-mode'}}" bindtap="toggleAutoMode">
+        <text class="mode-text">{{autoMode ? '🔧 自动模式' : '👋 手动模式'}}</text>
+        <text class="mode-status">{{autoControlStatus}}</text>
+      </view>
+    </view>
+    
+    <view class="control-buttons">
+      <!-- 灯光控制 -->
+      <view class="control-btn" bindtap="toggleLight">
+        <image src="/pages/images/开灯.png" mode="widthFix" class="control-icon {{lightStatus ? 'active' : ''}}"></image>
+        <text class="control-text">{{lightStatus ? '关闭灯光' : '开启灯光'}}</text>
+      </view>
+
+      <!-- 风扇控制 -->
+      <view class="control-btn" bindtap="toggleFan">
+        <image src="/pages/images/风扇.png" mode="widthFix" class="control-icon {{fanStatus ? 'active' : ''}}"></image>
+        <text class="control-text">{{fanStatus ? '关闭风扇' : '开启风扇'}}</text>
+      </view>
+
+      <!-- 电机左转 -->
+      <view class="control-btn" bindtap="motorLeftTurn">
+        <image src="/pages/images/关窗.png" mode="widthFix" class="control-icon"></image>
+        <text class="control-text">电机左转</text>
+      </view>
+
+      <!-- 电机右转 -->
+      <view class="control-btn" bindtap="motorRightTurn">
+        <image src="/pages/images/开窗.png" mode="widthFix" class="control-icon"></image>
+        <text class="control-text">电机右转</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 5. 阈值调节区（仅保留输入框） -->
+  <view class="threshold-section">
+    <text class="section-title">阈值调节</text>
+    
+    <!-- 温度阈值 -->
+    <view class="threshold-item">
+      <text class="threshold-label">温度阈值 (°C)</text>
+      <view class="threshold-inputs">
+        <view class="input-group">
+          <text class="input-label">下限：</text>
+          <input 
+            type="number" 
+            value="{{thresholds.tempLow}}" 
+            bindinput="onTempLowInput" 
+            class="threshold-input"
+            placeholder="最小值"
+            maxlength="3"
+          />
+        </view>
+        <view class="input-group">
+          <text class="input-label">上限：</text>
+          <input 
+            type="number" 
+            value="{{thresholds.tempHigh}}" 
+            bindinput="onTempHighInput" 
+            class="threshold-input"
+            placeholder="最大值"
+            maxlength="3"
+          />
+        </view>
+      </view>
+      <view class="max-value-setting">
+        <text class="max-label">最大值限制：</text>
+        <input 
+          type="number" 
+          value="{{maxValues.temp}}" 
+          bindinput="onMaxTempInput" 
+          class="max-input"
+          placeholder="设置最大值"
+          maxlength="3"
+        />
+      </view>
+    </view>
+
+    <!-- 湿度阈值 -->
+    <view class="threshold-item">
+      <text class="threshold-label">湿度阈值 (%)</text>
+      <view class="threshold-inputs">
+        <view class="input-group">
+          <text class="input-label">下限：</text>
+          <input 
+            type="number" 
+            value="{{thresholds.humLow}}" 
+            bindinput="onHumLowInput" 
+            class="threshold-input"
+            placeholder="最小值"
+            maxlength="3"
+          />
+        </view>
+        <view class="input-group">
+          <text class="input-label">上限：</text>
+          <input 
+            type="number" 
+            value="{{thresholds.humHigh}}" 
+            bindinput="onHumHighInput" 
+            class="threshold-input"
+            placeholder="最大值"
+            maxlength="3"
+          />
+        </view>
+      </view>
+      <view class="max-value-setting">
+        <text class="max-label">最大值限制：</text>
+        <input 
+          type="number" 
+          value="{{maxValues.hum}}" 
+          bindinput="onMaxHumInput" 
+          class="max-input"
+          placeholder="设置最大值"
+          maxlength="3"
+        />
+      </view>
+    </view>
+
+    <!-- 光照阈值 -->
+    <view class="threshold-item">
+      <text class="threshold-label">光照阈值 (lux)</text>
+      <view class="threshold-inputs">
+        <view class="input-group">
+          <text class="input-label">下限：</text>
+          <input 
+            type="number" 
+            value="{{thresholds.lightLow}}" 
+            bindinput="onLightLowInput" 
+            class="threshold-input"
+            placeholder="最小值"
+            maxlength="4"
+          />
+        </view>
+        <view class="input-group">
+          <text class="input-label">上限：</text>
+          <input 
+            type="number" 
+            value="{{thresholds.lightHigh}}" 
+            bindinput="onLightHighInput" 
+            class="threshold-input"
+            placeholder="最大值"
+            maxlength="4"
+          />
+        </view>
+      </view>
+      <view class="max-value-setting">
+        <text class="max-label">最大值限制：</text>
+        <input 
+          type="number" 
+          value="{{maxValues.light}}" 
+          bindinput="onMaxLightInput" 
+          class="max-input"
+          placeholder="设置最大值"
+          maxlength="4"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 6. 警报区 -->
+  <view class="alerts-section" wx:if="{{activeAlerts.length > 0}}">
+    <text class="section-title">⚠️ 当前警报</text>
+    <view class="alert-list">
+      <view class="alert-item" wx:for="{{activeAlerts}}" wx:key="index">
+        <text class="alert-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 7. 日志区 -->
+  <view class="logs-section" style="width: 724rpx; display: block; box-sizing: border-box">
+    <text class="section-title">系统日志</text>
+    <view class="logs-container">
+      <view class="log-item" wx:for="{{logs}}" wx:key="id" style="height: 39rpx; display: flex; box-sizing: border-box">
+        <text class="log-time">{{item.time}}</text>
+        <text class="log-text {{item.isWarning ? 'warning' : ''}}" style="height: 39rpx; display: block; box-sizing: border-box; width: 566rpx">{{item.content}}</text>
+      </view>
+    </view>
+  </view>
+</view>
